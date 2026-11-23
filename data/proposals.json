@@ -1,5 +1,43 @@
 [
   {
+    "runDate": "2026-11-23",
+    "targetUrl": "https://recovery-wear-guide.com/recoverywear-size",
+    "rule": "R1",
+    "wpDraftId": 639,
+    "title": "【AI提案/リライト】リカバリーウェアのサイズ選び完全ガイド｜ぴったり・ゆったりどっちが正解？バクネ実例あり",
+    "before": {
+      "position": 5.459899749373434,
+      "ctr": 0.021303258145363407,
+      "impressions": 798
+    }
+  },
+  {
+    "runDate": "2026-11-23",
+    "targetUrl": "https://recovery-wear-guide.com/when-to-wear",
+    "rule": "R4",
+    "wpDraftId": 638,
+    "title": "【AI提案/リライト】リカバリーウェアはいつ着るのが正解？効果を高める使い方と3つの着用タイミング【選び方比較付き】",
+    "before": {
+      "position": 3.5892997639653816,
+      "ctr": 0.05428796223446106,
+      "impressions": 1271
+    }
+  },
+  {
+    "runDate": "2026-11-17",
+    "targetUrl": "https://recovery-wear-guide.com/after-recoverywear-2",
+    "wpDraftId": 636,
+    "title": "【AI提案/統合】リカバリーウェアをやめた人は次に何を取り入れている？“翌朝のだるさ”のための回復設計4ステップ",
+    "before": {}
+  },
+  {
+    "runDate": "2026-11-17",
+    "targetUrl": "https://recovery-wear-guide.com/bakune-or-venex",
+    "wpDraftId": 637,
+    "title": "【AI提案/価格表記の削除】BAKUNEとVENEXを徹底比較｜違いは？どっちがおすすめか本音レビュー",
+    "before": {}
+  },
+  {
     "runDate": "2026-11-09",
     "targetUrl": "https://recovery-wear-guide.com/recoverywear-suitable",
     "wpDraftId": 635,
