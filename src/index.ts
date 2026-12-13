@@ -22,6 +22,8 @@ import { bingDependence } from "./analyze/searchEngines.ts";
 import { fetchWpSnapshot, fetchProposalRecords, proposalTargetsFromRecords, fetchAffiliateShortcodes, insertableShortcodes, withExtraShortcodes, lastArticleAffiliateCounts, lastInternalLinks, fetchPostContent, createDraft } from "./fetch/wp.ts";
 import { resolveShortcodeProducts, attachProducts } from "./fetch/shortcodeProducts.ts";
 import { buildCandidates, sensitivity } from "./analyze/pipeline.ts";
+import { DEFAULT_THRESHOLDS } from "./analyze/thresholds.ts";
+import { findEntityGaps } from "./analyze/entityGaps.ts";
 import { findOrphans, suggestOrphanLinks } from "./analyze/internalLinks.ts";
 import { generateDraftsBatch, type GenItem } from "./generate/batch.ts";
 import { generateDraftSync, type GeneratedDraft } from "./generate/draft.ts";
@@ -140,6 +142,14 @@ async function main(): Promise<void> {
     console.log(`  ${row.label}:  ${row.variants.map((v) => `${v.value}→${v.count}件`).join("  ")}`);
   }
 
+  // 検索とページの食い違い（ブランド名・商品名）。N1 が拾えない新規記事の候補。レポートに出すだけで生成しない
+  const entityMin = DEFAULT_THRESHOLDS.entityGap.minImpressions;
+  const entityGaps = findEntityGaps(gsc.current, gsc.currentPages, wp, entityMin);
+  console.log(`\n■ 検索とページの食い違い（ブランド名・商品名・表示${entityMin}以上）: 専用記事なし ${entityGaps.filter((g) => !g.dedicated).length}件 / 取り違え ${entityGaps.filter((g) => g.dedicated).length}件（レポート参照。下書きは作らない）`);
+  for (const g of entityGaps) {
+    console.log(`  - ${g.token} 表示${g.impressions} … ${g.dedicated ? `専用記事 ${g.dedicated.path} あり・着地は ${g.landing[0].path}` : `専用記事なし・着地は ${g.landing[0].path}`}${g.draft ? `（下書き${g.draft.id}で準備中）` : ""}`);
+  }
+
   // 全公開記事を1度走査して、実在ショートコードのカタログと記事ごとの導線本数を得る。
   // レポートの監査セクションと生成の両方で使うため、レポートより前に実行する。
   const fullCatalog = await fetchAffiliateShortcodes(wp);
@@ -169,6 +179,7 @@ async function main(): Promise<void> {
       linkNodes,
       gsc.baselineDaily,
       organicByEngine,
+      { gaps: entityGaps, minImpressions: entityMin },
     );
     writeReport(report);
     log.info("週次レポートを出力しました", { to: process.env.GITHUB_STEP_SUMMARY ? "GITHUB_STEP_SUMMARY" : "stdout" });

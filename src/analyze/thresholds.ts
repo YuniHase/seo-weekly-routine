@@ -8,6 +8,7 @@ export interface Thresholds {
   r4: { minSessions: number };
   n1: { minImpressions: number };
   n2: { minClusterImpressions: number; minClusters: number; excludeIfPublishedRankWithin: number };
+  entityGap: { minImpressions: number };
 }
 
 /** §4 の初期値 */
@@ -28,4 +29,7 @@ export const DEFAULT_THRESHOLDS: Thresholds = {
   //  (b) その語で流入していて記事全体順位が excludeIfPublishedRankWithin 位以内の公開記事
   // に紐づく場合は「新規ではなくリライトで対応すべき」として除外する。
   n2: { minClusterImpressions: 100, minClusters: 2, excludeIfPublishedRankWithin: 10 },
+  // 検索とページの食い違い（ブランド名・商品名）: その名前を含む検索の表示（28日）≥ 200 で、
+  // いちばん多く着地している記事のタイトルに名前が無い。レポートに出すだけで下書きは作らない
+  entityGap: { minImpressions: 200 },
 };

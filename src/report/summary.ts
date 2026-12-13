@@ -16,6 +16,8 @@ import { findOrphans, suggestSourcesForOrphans } from "../analyze/internalLinks.
 import { seasonalContextSection } from "./seasonalContext.ts";
 import { searchEngineSection } from "./searchEngines.ts";
 import type { OrganicByEngine } from "../analyze/searchEngines.ts";
+import { entityGapSection } from "./entityGaps.ts";
+import type { EntityGap } from "../analyze/entityGaps.ts";
 import type { DailyPoint } from "../fetch/gsc.ts";
 import type { GscRow, WpStatus, Ga4Row, AffiliateClicks } from "../analyze/types.ts";
 import type { HistoryEntry } from "../history/store.ts";
@@ -195,6 +197,7 @@ export function buildWeeklyReport(
   internalLinkNodes: Array<{ path: string; title: string; outbound: string[] }> = [],
   baselineDaily: DailyPoint[] = [],
   organicByEngine?: OrganicByEngine,
+  entityGaps?: { gaps: EntityGap[]; minImpressions: number },
 ): string {
   // 収益上限の概算に使う実績値
   const sessByPath = new Map<string, number>();
@@ -220,6 +223,9 @@ export function buildWeeklyReport(
     revenueCeilingSection(totalSessions, totalAffClicks, targetAffRate, CONFIG.run.affiliateEpcYen),
     "",
     intentSection(gscCurrent, gscPrevious),
+    "",
+    // 検索意図のすぐ後に置く。どの検索を受け止めきれていないかを、同じ流れで読めるように
+    entityGaps ? entityGapSection(entityGaps.gaps, entityGaps.minImpressions) : "",
     "",
     articleAffiliateCounts.length ? affiliateAuditSection(articleAffiliateCounts) : "",
     "",
